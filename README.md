@@ -41,5 +41,3 @@ model robustness.
 
 ## Development
 
-Programming language, frameworks, and model
-architecture will be finalized by the team.
