@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw and processed image datasets
+data/raw/
+data/processed/
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Operating system files
+.DS_Store
+Thumbs.db
