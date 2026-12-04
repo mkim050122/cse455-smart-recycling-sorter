@@ -37,7 +37,7 @@ model robustness.
 - src/ : Source code
 - experiments/ : Model experiments
 - app/ : Demonstration
-- results/ : Evaluation results
+- result/ : Evaluation results
 
 ## Dataset Preparation
 
@@ -142,7 +142,7 @@ data/
 ### 2. Install Dependencies
 
 ```bash
-python -m pip install pillow torch torchvision
+python -m pip install pillow torch torchvision numpy matplotlib
 ```
 
 ### 3. Prepare the Dataset

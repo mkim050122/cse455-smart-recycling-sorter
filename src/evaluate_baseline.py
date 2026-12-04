@@ -7,7 +7,7 @@ precision/recall/F1, a confusion matrix and expected calibration error.
 Run from the project root:
     python src/evaluate_baseline.py
 
-Outputs (default results/baseline/):
+Outputs (default result/baseline/):
     metrics.json           all metrics
     predictions.csv        one row per test image with class probabilities
     confusion_matrix.png   confusion matrix with class names on the axes
@@ -38,7 +38,7 @@ def parse_args():
     parser.add_argument("--checkpoint", default="experiments/baseline/best.pt")
     parser.add_argument("--csv-path", default="data/splits/trashnet_splits.csv")
     parser.add_argument("--split", default="test", choices=["train", "val", "test"])
-    parser.add_argument("--output-dir", default="results/baseline")
+    parser.add_argument("--output-dir", default="result/baseline")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--ece-bins", type=int, default=15)
