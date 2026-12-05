@@ -1,0 +1,48 @@
+{
+  "csv_path": "data/splits/trashnet_splits.csv",
+  "output_dir": "experiments/baseline",
+  "epochs": 25,
+  "batch_size": 32,
+  "backbone_lr": 0.0001,
+  "head_lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 1,
+  "freeze_epochs": 1,
+  "dropout": 0.2,
+  "patience": 6,
+  "crop_scale_min": 0.7,
+  "image_size": 224,
+  "num_workers": 2,
+  "seed": 42,
+  "model": "resnet18",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "device": "mps",
+  "classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "train_size": 1762,
+  "val_size": 376,
+  "train_class_counts": [
+    282,
+    348,
+    286,
+    415,
+    336,
+    95
+  ],
+  "class_weights": [
+    1.0414,
+    0.8439,
+    1.0268,
+    0.7076,
+    0.874,
+    3.0912
+  ],
+  "train_augmentation": "RandomResizedCrop(224, scale=(0.7, 1.0)), RandomHorizontalFlip, ImageNet normalization",
+  "eval_transform": "Resize(224), ImageNet normalization"
+}
