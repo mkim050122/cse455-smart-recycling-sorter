@@ -39,13 +39,13 @@ Run from the project root after preparing the dataset (see the main README).
 
 ```bash
 # Train (writes experiments/baseline/best.pt, history.csv, config.json, train.log)
-python src/train_baseline.py
+python src/train/train_baseline.py
 
 # Quick end-to-end check
-python src/train_baseline.py --epochs 1
+python src/train/train_baseline.py --epochs 1
 
 # Evaluate the best checkpoint on the test split
-python src/evaluate_baseline.py --output-dir result/baseline
+python src/evaluation/evaluate_baseline.py --output-dir result/baseline
 ```
 
 Evaluation writes `metrics.json`, `predictions.csv` (per-image predictions

@@ -91,12 +91,12 @@ The dataset split information is stored in
 ### Dataset Loader
 
 The PyTorch dataset loader is implemented in
-`src/dataset.py`.
+`src/data/dataset.py`.
 
 Example usage:
 
 ```python
-from src.dataset import WasteDataset
+from src.data.dataset import WasteDataset
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
@@ -150,9 +150,9 @@ python -m pip install pillow torch torchvision numpy matplotlib
 Run the following commands from the project root directory:
 
 ```bash
-python src/inspect_dataset.py
-python src/prepare_dataset.py
-python src/split_dataset.py
+python src/data/inspect_dataset.py
+python src/data/prepare_dataset.py
+python src/data/split_dataset.py
 ```
 
 These scripts inspect the original images, preprocess them
@@ -162,7 +162,7 @@ splits.
 ### 4. Load the Dataset
 
 ```python
-from src.dataset import WasteDataset
+from src.data.dataset import WasteDataset
 from torchvision import transforms
 
 train_dataset = WasteDataset(

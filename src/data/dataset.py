@@ -1,9 +1,9 @@
 import csv
 from pathlib import Path
 
+import torch
 from PIL import Image
-from torch.utils.data import Dataset
-from torchvision import transforms
+from torch.utils.data import DataLoader, Dataset
 
 # Waste categories
 CLASSES = [
@@ -58,3 +58,26 @@ class WasteDataset(Dataset):
             image = self.transform(image)
 
         return image, label
+
+
+def build_training_loaders(args, train_transform, eval_transform, device):
+    train_dataset = WasteDataset(args.csv_path, "train", train_transform)
+    val_dataset = WasteDataset(args.csv_path, "val", eval_transform)
+    loader_options = {
+        "batch_size": args.batch_size,
+        "num_workers": args.num_workers,
+        "pin_memory": device.type == "cuda",
+        "persistent_workers": args.num_workers > 0,
+    }
+    generator = torch.Generator().manual_seed(args.seed)
+    train_loader = DataLoader(train_dataset, shuffle=True, generator=generator, **loader_options)
+    val_loader = DataLoader(val_dataset, shuffle=False, **loader_options)
+    return train_loader, val_loader
+
+
+def compute_class_weights(dataset):
+    counts = torch.zeros(len(CLASSES))
+    for sample in dataset.samples:
+        counts[CLASS_TO_IDX[sample["label"]]] += 1
+    weights = counts.sum() / (len(CLASSES) * counts)
+    return weights, counts
