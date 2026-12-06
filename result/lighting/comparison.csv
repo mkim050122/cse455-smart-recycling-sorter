@@ -1,0 +1,16 @@
+model,light_level,brightness_factor,test_images,checkpoint_epoch,test_accuracy,test_macro_f1,accuracy_delta_from_original,macro_f1_delta_from_original,metrics_path
+no-augmentation,very-dark,0.50,383,6,0.691906,0.663730,-0.211488,-0.239714,result/lighting/no-augmentation/very-dark/metrics.json
+no-augmentation,dark,0.75,383,6,0.874674,0.874542,-0.028721,-0.028903,result/lighting/no-augmentation/dark/metrics.json
+no-augmentation,original,1.00,383,6,0.903394,0.903444,0.000000,0.000000,result/lighting/no-augmentation/original/metrics.json
+no-augmentation,bright,1.25,383,6,0.853786,0.848221,-0.049608,-0.055223,result/lighting/no-augmentation/bright/metrics.json
+no-augmentation,very-bright,1.50,383,6,0.814621,0.807505,-0.088773,-0.095940,result/lighting/no-augmentation/very-bright/metrics.json
+geometric,very-dark,0.50,383,13,0.814621,0.786599,-0.096606,-0.114812,result/lighting/geometric/very-dark/metrics.json
+geometric,dark,0.75,383,13,0.898172,0.888903,-0.013055,-0.012507,result/lighting/geometric/dark/metrics.json
+geometric,original,1.00,383,13,0.911227,0.901411,0.000000,0.000000,result/lighting/geometric/original/metrics.json
+geometric,bright,1.25,383,13,0.869452,0.866229,-0.041775,-0.035182,result/lighting/geometric/bright/metrics.json
+geometric,very-bright,1.50,383,13,0.806789,0.802281,-0.104439,-0.099130,result/lighting/geometric/very-bright/metrics.json
+geometric-lighting,very-dark,0.50,383,22,0.840731,0.829128,-0.065274,-0.076986,result/lighting/geometric-lighting/very-dark/metrics.json
+geometric-lighting,dark,0.75,383,22,0.906005,0.910988,0.000000,0.004874,result/lighting/geometric-lighting/dark/metrics.json
+geometric-lighting,original,1.00,383,22,0.906005,0.906114,0.000000,0.000000,result/lighting/geometric-lighting/original/metrics.json
+geometric-lighting,bright,1.25,383,22,0.892950,0.894714,-0.013055,-0.011400,result/lighting/geometric-lighting/bright/metrics.json
+geometric-lighting,very-bright,1.50,383,22,0.827676,0.822156,-0.078329,-0.083958,result/lighting/geometric-lighting/very-bright/metrics.json

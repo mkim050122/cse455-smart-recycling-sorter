@@ -1,0 +1,4 @@
+model,shifted_levels,original_test_accuracy,mean_shifted_test_accuracy,accuracy_delta_from_original,original_test_macro_f1,mean_shifted_test_macro_f1,macro_f1_delta_from_original
+no-augmentation,4,0.903394,0.808747,-0.094648,0.903444,0.798499,-0.104945
+geometric,4,0.911227,0.847258,-0.063969,0.901411,0.836003,-0.065408
+geometric-lighting,4,0.906005,0.866841,-0.039164,0.906114,0.864247,-0.041868
