@@ -15,16 +15,28 @@ def _build_transform(image_transforms):
     ])
 
 
-def build_baseline_transform(image_size, crop_scale_min):
-    transform = _build_transform([
+def build_baseline_transform(image_size, crop_scale_min, *, lighting_augmentation=False):
+    rotation_degrees = 15
+    image_transforms = [
         transforms.RandomResizedCrop(image_size, scale=(crop_scale_min, 1.0)),
         transforms.RandomHorizontalFlip(),
-    ])
-    description = (
-        f"RandomResizedCrop({image_size}, scale=({crop_scale_min}, 1.0)), "
-        "RandomHorizontalFlip, ImageNet normalization"
-    )
-    return transform, description
+        transforms.RandomRotation(
+            rotation_degrees, interpolation=transforms.InterpolationMode.BILINEAR, fill=255,
+        ),
+    ]
+    description = [
+        f"RandomResizedCrop({image_size}, scale=({crop_scale_min}, 1.0))",
+        "RandomHorizontalFlip",
+        f"RandomRotation(degrees={rotation_degrees}, interpolation=bilinear, fill=255)",
+    ]
+    if lighting_augmentation:
+        brightness = 0.2
+        contrast = 0.2
+        image_transforms.append(transforms.ColorJitter(brightness=brightness, contrast=contrast))
+        description.append(f"ColorJitter(brightness={brightness}, contrast={contrast})")
+
+    description.append("ImageNet normalization")
+    return _build_transform(image_transforms), ", ".join(description)
 
 
 def build_eval_transform(image_size):

@@ -12,13 +12,14 @@
 Run from the project root after preparing TrashNet.
 
 ```bash
-python src/train/train_baseline.py
+python src/train/train_baseline.py --no-lighting-augmentation --output-dir experiments/geometric
+python src/train/train_baseline.py --lighting-augmentation --output-dir experiments/geometric-lighting
 python src/train/train_no_augmentation.py
 ```
 
-The baseline uses random resized crops and horizontal flips. The ablation uses a deterministic resize with the same normalization and training defaults. The scripts write to `experiments/baseline/` and `experiments/no-augmentation/`, respectively.
+Both baseline runs use random resized crops, horizontal flips, and random rotations up to 15° in either direction. Lighting augmentation is off by default. Enabling it varies brightness and contrast independently by up to 20% during training. Each run records the applied transforms in `config.json`.
 
-Evaluate the ablation checkpoint with the shared evaluation workflow.
+The no-augmentation run writes to `experiments/no-augmentation/` and uses deterministic resize and ImageNet normalization, as do validation and test. Evaluate any run by passing its checkpoint to the shared evaluation script.
 
 ```bash
 python src/evaluation/evaluate_baseline.py --checkpoint experiments/no-augmentation/best.pt --output-dir result/no-augmentation

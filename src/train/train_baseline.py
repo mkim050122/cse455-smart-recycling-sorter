@@ -1,15 +1,11 @@
 """Train the baseline ResNet18 waste classifier on TrashNet.
 
-The baseline uses only geometric augmentation (random resized crop and
-horizontal flip). Photometric and background augmentation are left out on
-purpose so the later augmented model can be compared against it under
-controlled conditions.
+Training uses random resized crops, horizontal flips, and rotations by default.
+Use --lighting-augmentation to add brightness and contrast jitter.
 
 Run from the project root:
     python src/train/train_baseline.py            # full training
     python src/train/train_baseline.py --epochs 1 # quick end-to-end check
-
-The test split is not used here.
 """
 
 import sys
@@ -25,8 +21,14 @@ from src.train.train_experiment import parse_training_args, run_experiment  # no
 
 
 def main():
-    args = parse_training_args("Train the baseline ResNet18 model.", "experiments/baseline")
-    train_transform, description = build_baseline_transform(args.image_size, args.crop_scale_min)
+    args = parse_training_args(
+        "Train ResNet18 with geometric augmentation and optional lighting jitter.",
+        "experiments/baseline",
+        allow_lighting_augmentation=True,
+    )
+    train_transform, description = build_baseline_transform(
+        args.image_size, args.crop_scale_min, lighting_augmentation=args.lighting_augmentation,
+    )
     run_experiment(args, train_transform, description)
 
 

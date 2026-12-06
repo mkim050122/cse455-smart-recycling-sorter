@@ -12,7 +12,7 @@ from src.output.reports import TrainingOutput
 from src.train.loop import train_model
 
 
-def parse_training_args(description, output_dir):
+def parse_training_args(description, output_dir, *, allow_lighting_augmentation=False):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--csv-path", default="data/splits/trashnet_splits.csv")
     parser.add_argument("--output-dir", default=output_dir)
@@ -29,6 +29,9 @@ def parse_training_args(description, output_dir):
                         help="Early stopping patience on validation macro-F1.")
     parser.add_argument("--crop-scale-min", type=float, default=0.7,
                         help="Minimum crop scale for experiments that use random crops.")
+    if allow_lighting_augmentation:
+        parser.add_argument("--lighting-augmentation", action=argparse.BooleanOptionalAction,
+                            default=False, help="Jitter training brightness and contrast (default: off).")
     parser.add_argument("--image-size", type=int, default=224)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)

@@ -1,4 +1,4 @@
-"""Train the baseline model with random crops and flips disabled."""
+"""Train the baseline model using deterministic resize and normalization."""
 
 import sys
 from pathlib import Path
