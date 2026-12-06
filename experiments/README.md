@@ -1,15 +1,14 @@
 Baseline and data augmentation experiments will be documented here.
 
-## Baseline Model
+## Training and Ablations
 
-The baseline is an ImageNet-pretrained ResNet18 fine-tuned on the TrashNet
-training split. It is the reference point for the augmented model.
+See the [training commands](../src/README.md) for the current geometric baseline and the lighting ablation.
 
-Augmentation is **geometric only** (random resized crop and horizontal flip)
-on purpose. The augmented model adds brightness, contrast, color and
-background augmentation. Keeping those out of the baseline means any
-difference between the two models comes from that augmentation alone, so the
-comparison is fair.
+## Recorded Baseline Results
+
+The results below come from the original ImageNet-pretrained ResNet18 run on
+TrashNet, which used random resized crops and horizontal flips. The current
+training pipeline applies rotation in both lighting ablation runs.
 
 ### Setup
 
@@ -33,19 +32,12 @@ comparison is fair.
 Training stopped early after 23 epochs. The best validation macro-F1 was
 **0.907** at epoch 17, and that checkpoint is the one evaluated below.
 
-### How to Run
+### Evaluation
 
-Run from the project root after preparing the dataset (see the main README).
+Run from the project root with the corresponding checkpoint and prepared dataset.
 
 ```bash
-# Train (writes experiments/baseline/best.pt, history.csv, config.json, train.log)
-python src/train_baseline.py
-
-# Quick end-to-end check
-python src/train_baseline.py --epochs 1
-
-# Evaluate the best checkpoint on the test split
-python src/evaluate_baseline.py --output-dir result/baseline
+python src/evaluation/evaluate_baseline.py --checkpoint experiments/baseline/best.pt --output-dir result/baseline
 ```
 
 Evaluation writes `metrics.json`, `predictions.csv` (per-image predictions
