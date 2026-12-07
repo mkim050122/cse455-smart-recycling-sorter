@@ -1,0 +1,9 @@
+image_path,label,non_white_fraction
+data/segmented/trashnet/cardboard/cardboard346.png,cardboard,0.032605
+data/segmented/trashnet/cardboard/cardboard264.png,cardboard,0.018933
+data/segmented/trashnet/cardboard/cardboard256.png,cardboard,0.030413
+data/segmented/trashnet/cardboard/cardboard6.png,cardboard,0.018176
+data/segmented/trashnet/glass/glass213.png,glass,0.038365
+data/segmented/trashnet/metal/metal6.png,metal,0.037169
+data/segmented/trashnet/plastic/plastic11.png,plastic,0.045420
+data/segmented/trashnet/trash/trash122.png,trash,0.033941
