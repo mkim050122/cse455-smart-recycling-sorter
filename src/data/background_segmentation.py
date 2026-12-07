@@ -1,4 +1,5 @@
-"""Generate background-segmented images for the TrashNet test split."""
+
+"""Generate background-segmented images for all TrashNet splits."""
 
 import csv
 from pathlib import Path
@@ -9,7 +10,8 @@ from rembg import new_session, remove
 
 CSV_PATH = Path("data/splits/trashnet_splits.csv")
 OUTPUT_ROOT = Path("data/segmented/trashnet")
-OUTPUT_CSV = Path("data/splits/trashnet_segmented_test.csv")
+OUTPUT_CSV = Path("data/splits/trashnet_segmented_splits.csv")
+TEST_OUTPUT_CSV = Path("data/splits/trashnet_segmented_test.csv")
 
 
 def segment_image(image_path, output_path, session):
@@ -35,13 +37,11 @@ def main():
     with open(CSV_PATH, "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         fieldnames = reader.fieldnames
-        test_samples = [
-            row for row in reader if row["split"] == "test"
-        ]
+        samples = list(reader)
 
     segmented_samples = []
 
-    for index, sample in enumerate(test_samples, start=1):
+    for index, sample in enumerate(samples, start=1):
         image_path = Path(sample["image_path"])
         label = sample["label"]
 
@@ -58,7 +58,7 @@ def main():
         segmented_sample["image_path"] = output_path.as_posix()
         segmented_samples.append(segmented_sample)
 
-        print(f"[{index}/{len(test_samples)}] {output_path}")
+        print(f"[{index}/{len(samples)}] {output_path}")
 
     OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
 
@@ -67,8 +67,19 @@ def main():
         writer.writeheader()
         writer.writerows(segmented_samples)
 
-    print(f"\nProcessed {len(segmented_samples)} test images.")
+    test_samples = [
+        sample for sample in segmented_samples
+        if sample["split"] == "test"
+    ]
+
+    with open(TEST_OUTPUT_CSV, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(test_samples)
+
+    print(f"\nProcessed {len(segmented_samples)} images.")
     print(f"Saved CSV: {OUTPUT_CSV}")
+    print(f"Saved test CSV: {TEST_OUTPUT_CSV}")
 
 
 if __name__ == "__main__":
