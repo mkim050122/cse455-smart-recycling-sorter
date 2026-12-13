@@ -1,0 +1,37 @@
+Device: mps
+Train: 1762 images, Val: 376 images
+Class weights: cardboard=1.041, glass=0.844, metal=1.027, paper=0.708, plastic=0.874, trash=3.091
+Epoch  1/25 | train loss 1.8098 acc 0.2327 | val loss 1.4554 acc 0.4707 macro-F1 0.4444 | frozen 7s
+  New best val macro-F1 0.4444, checkpoint saved
+Epoch  2/25 | train loss 0.8106 acc 0.7145 | val loss 0.6007 acc 0.7553 macro-F1 0.7329 | 12s
+  New best val macro-F1 0.7329, checkpoint saved
+Epoch  3/25 | train loss 0.3923 acc 0.8683 | val loss 0.5729 acc 0.7952 macro-F1 0.7815 | 12s
+  New best val macro-F1 0.7815, checkpoint saved
+Epoch  4/25 | train loss 0.2491 acc 0.9194 | val loss 0.5036 acc 0.8298 macro-F1 0.8140 | 12s
+  New best val macro-F1 0.8140, checkpoint saved
+Epoch  5/25 | train loss 0.1881 acc 0.9336 | val loss 0.4183 acc 0.8670 macro-F1 0.8593 | 12s
+  New best val macro-F1 0.8593, checkpoint saved
+Epoch  6/25 | train loss 0.1638 acc 0.9444 | val loss 0.3667 acc 0.8830 macro-F1 0.8722 | 12s
+  New best val macro-F1 0.8722, checkpoint saved
+Epoch  7/25 | train loss 0.1096 acc 0.9614 | val loss 0.4362 acc 0.8590 macro-F1 0.8477 | 13s
+Epoch  8/25 | train loss 0.0801 acc 0.9728 | val loss 0.4259 acc 0.8803 macro-F1 0.8731 | 13s
+  New best val macro-F1 0.8731, checkpoint saved
+Epoch  9/25 | train loss 0.0513 acc 0.9824 | val loss 0.4393 acc 0.8803 macro-F1 0.8724 | 13s
+Epoch 10/25 | train loss 0.0473 acc 0.9830 | val loss 0.5083 acc 0.8617 macro-F1 0.8688 | 13s
+Epoch 11/25 | train loss 0.0355 acc 0.9875 | val loss 0.4328 acc 0.8830 macro-F1 0.8738 | 13s
+  New best val macro-F1 0.8738, checkpoint saved
+Epoch 12/25 | train loss 0.0650 acc 0.9784 | val loss 0.4925 acc 0.8723 macro-F1 0.8711 | 13s
+Epoch 13/25 | train loss 0.0319 acc 0.9869 | val loss 0.5193 acc 0.8777 macro-F1 0.8692 | 13s
+Epoch 14/25 | train loss 0.0354 acc 0.9892 | val loss 0.4574 acc 0.8936 macro-F1 0.8885 | 13s
+  New best val macro-F1 0.8885, checkpoint saved
+Epoch 15/25 | train loss 0.0450 acc 0.9841 | val loss 0.4102 acc 0.9016 macro-F1 0.8933 | 13s
+  New best val macro-F1 0.8933, checkpoint saved
+Epoch 16/25 | train loss 0.0179 acc 0.9972 | val loss 0.4280 acc 0.8910 macro-F1 0.8824 | 12s
+Epoch 17/25 | train loss 0.0242 acc 0.9932 | val loss 0.4184 acc 0.8910 macro-F1 0.8797 | 12s
+Epoch 18/25 | train loss 0.0210 acc 0.9938 | val loss 0.3949 acc 0.8989 macro-F1 0.8875 | 12s
+Epoch 19/25 | train loss 0.0146 acc 0.9977 | val loss 0.4028 acc 0.8883 macro-F1 0.8856 | 12s
+Epoch 20/25 | train loss 0.0172 acc 0.9949 | val loss 0.4894 acc 0.8803 macro-F1 0.8701 | 12s
+Epoch 21/25 | train loss 0.0150 acc 0.9960 | val loss 0.4382 acc 0.8963 macro-F1 0.8874 | 12s
+Early stopping: no improvement for 6 epochs
+Best val macro-F1 0.8933 at epoch 15
+Outputs saved to experiments/geometric-seed2
