@@ -1,0 +1,5 @@
+training_data,test_data,seed,epochs_run,best_epoch,val_macro_f1,test_images,test_correct,test_accuracy,test_macro_f1,test_weighted_f1,test_top2_accuracy,test_ece,checkpoint,metrics
+original,original,42,19,13,0.895380,383,350,0.913838,0.908555,0.914115,0.976501,0.036272,experiments/segmentation/original/best.pt,result/segmentation/original/original/metrics.json
+original,segmented,42,19,13,0.895380,383,274,0.715405,0.675421,0.716564,0.856397,0.154090,experiments/segmentation/original/best.pt,result/segmentation/original/segmented/metrics.json
+segmented,original,42,25,19,0.832063,383,225,0.587467,0.568858,0.603741,0.832898,0.280732,experiments/segmentation/segmented/best.pt,result/segmentation/segmented/original/metrics.json
+segmented,segmented,42,25,19,0.832063,383,314,0.819843,0.802742,0.819258,0.913838,0.098305,experiments/segmentation/segmented/best.pt,result/segmentation/segmented/segmented/metrics.json
